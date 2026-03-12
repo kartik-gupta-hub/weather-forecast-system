@@ -1,0 +1,249 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+/* ========== RESET & GLOBAL ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top left, #0f2027, #203a43, #2c5364);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  padding-top: 120px;
+}
+
+/* ========== APP HEADING FIXED TOP & PULSE ========== */
+.app-heading {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 48px;
+  font-weight: 800;
+  font-family: 'Poppins', sans-serif;
+  color: #FFD25A;
+  text-shadow: 
+    0 0 10px #FFD25A,
+    0 0 20px #FF8C42,
+    0 0 30px #FF4E50;
+  z-index: 1000;
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+  0% {
+    text-shadow: 0 0 10px #FFD25A, 0 0 20px #FF8C42, 0 0 30px #FF4E50;
+  }
+  50% {
+    text-shadow: 0 0 20px #FFD25A, 0 0 40px #FF8C42, 0 0 60px #FF4E50;
+  }
+  100% {
+    text-shadow: 0 0 10px #FFD25A, 0 0 20px #FF8C42, 0 0 30px #FF4E50;
+  }
+}
+
+/* ========== CONTAINER ========== */
+.container {
+  position: relative;
+  width: 320px;      /* smaller width */
+  height: 80px;      /* initial height */
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 20px;
+  color: #fff;
+  transition: height 0.6s ease, box-shadow 0.8s ease, border-color 0.8s ease;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+}
+
+.container:hover {
+  box-shadow: 0 12px 45px rgba(255, 255, 255, 0.15);
+}
+
+/* ========== SEARCH BOX ========== */
+.search-box {
+  position: relative;
+  width: 100%;
+  height: 50px;    /* smaller height */
+  display: flex;
+  align-items: center;
+}
+
+.search-box i {
+  position: absolute;
+  left: 12px;
+  font-size: 18px;
+  color: #ddd;
+}
+
+.search-box input {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  outline: none;
+  border-radius: 12px;
+  font-size: 18px;   /* smaller font */
+  color: #fff;
+  font-weight: 500;
+  padding: 0 45px 0 38px;
+  text-transform: capitalize;
+  transition: all 0.3s ease;
+}
+
+.search-box input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.search-box button {
+  position: absolute;
+  right: 0;
+  width: 40px;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 20px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.search-box button:hover {
+  transform: scale(1.15);
+}
+
+/* ========== WEATHER BOX ========== */
+.weather-box {
+  text-align: center;
+  margin: 15px 0;
+}
+
+.weather-box,
+.weather-details,
+.not-found {
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.weather-box.active,
+.weather-details.active,
+.not-found.active {
+  visibility: visible;
+}
+
+.weather-box .box,
+.not-found .box {
+  transform: translateY(-100%);
+}
+
+.weather-box.active .box,
+.not-found.active .box {
+  transform: translateY(0);
+  transition: transform 0.8s ease;
+  transition-delay: 0.4s;
+}
+
+.weather-box img {
+  width: 50%;       /* smaller image */
+  filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.2));
+}
+
+.weather-box .temperature {
+  position: relative;
+  font-size: 48px;  /* smaller */
+  font-weight: 700;
+  margin: 12px 0 4px;
+}
+
+.weather-box .temperature span {
+  font-size: 18px;
+  top: 4px;
+}
+
+.weather-box .description {
+  font-size: 18px;  /* smaller */
+  font-weight: 500;
+  text-transform: capitalize;
+  color: #e0e0e0;
+}
+
+/* ========== WEATHER DETAILS ========== */
+.weather-details {
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  width: 100%;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.weather-details .humidity,
+.weather-details .wind {
+  display: flex;
+  align-items: center;
+  transform: translateY(-100%);
+  transition: transform 1s ease;
+}
+
+.weather-details.active .humidity,
+.weather-details.active .wind {
+  transform: translateY(0);
+  transition-delay: 0.8s;
+}
+
+.weather-details i {
+  font-size: 36px;
+  margin-right: 8px;
+  color: #9ad0ff;
+}
+
+.weather-details span {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.weather-details p {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+/* ========== NOT FOUND ========== */
+.not-found {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  margin-top: 90px;
+}
+
+.not-found img {
+  width: 60%;
+  opacity: 0.85;
+}
+
+.not-found p {
+  font-size: 18px;
+  font-weight: 300;
+  margin-top: 10px;
+  color: #eee;
+}
+
+/* ========== SMALL DETAILS ========== */
+::-webkit-scrollbar { display: none; }
+
+::selection {
+  background: #9ad0ff;
+  color: #000;
+}
